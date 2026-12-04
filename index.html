@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudos OAB 48º Exame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: menu lateral fixo no computador, faixa de abas no celular; conteúdo em coluna de leitura. */
+  --bg:#eef1f4;
+  --surface:#ffffff;
+  --ink:#17202b;
+  --muted:#5a6573;
+  --line:#d9dfe6;
+  --accent:#8a1538;
+  --accent-soft:#f6e7ec;
+  --ok:#1d7148; --ok-soft:#e3f3ea;
+  --warn:#9a5b00; --warn-soft:#fbf0dc;
+  --bad:#b3261e; --bad-soft:#fbe7e5;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --body:"Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1319; --surface:#161d25; --ink:#e6ebf0; --muted:#9ca8b5; --line:#2a3440;
+    --accent:#e2789a; --accent-soft:#3a1d29;
+    --ok:#5cc58f; --ok-soft:#173326; --warn:#e3a84a; --warn-soft:#3a2c14; --bad:#f08a80; --bad-soft:#3d1c1a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1319; --surface:#161d25; --ink:#e6ebf0; --muted:#9ca8b5; --line:#2a3440;
+  --accent:#e2789a; --accent-soft:#3a1d29;
+  --ok:#5cc58f; --ok-soft:#173326; --warn:#e3a84a; --warn-soft:#3a2c14; --bad:#f08a80; --bad-soft:#3d1c1a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:1.75rem}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.app>div{min-width:0}
+.side{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand b{font-family:var(--display);font-size:1.25rem}
+.brand span{font-size:.8rem;color:var(--muted)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+nav a:hover{background:var(--bg)}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav .pill{font-size:.72rem;background:var(--accent);color:#fff;border-radius:99px;padding:1px 7px;font-weight:700}
+.sync{margin-top:auto;font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none;margin-top:6px}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)}
+main{padding:28px 32px 64px;max-width:900px;width:100%;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;flex-direction:column;gap:4px}
+.top p{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tile .n{font-family:var(--display);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile .l{font-size:.85rem;color:var(--muted)}
+.tile.acc{border-left:4px solid var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.alert{border-radius:10px;padding:12px 14px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn);font-size:.92rem}
+.alert.info{background:var(--accent-soft);border-color:var(--accent)}
+.tasks{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+.task input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.task label{flex:1;cursor:pointer}
+.task.done label{color:var(--muted);text-decoration:line-through}
+.task .tag{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{padding:4px 10px;font-size:.85rem}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.form .wide{grid-column:span 2}
+.form .full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f label{font-size:.8rem;font-weight:600;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.chip{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.nd{background:var(--bg);color:var(--muted)}
+.day{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.day.today{border:2px solid var(--accent)}
+.day.past.incomplete{border-left:4px solid var(--warn)}
+.day.complete{border-left:4px solid var(--ok)}
+.dayhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dayhead b{font-family:var(--display)}
+.phase{display:flex;flex-direction:column;gap:10px}
+.phase>h2{margin-top:8px}
+.flash{min-height:220px;justify-content:space-between}
+.flash .q{font-size:1.15rem;font-weight:600}
+.flash .a{border-top:1px dashed var(--line);padding-top:12px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rate .btn{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.2}
+.rate .btn span{font-size:.75rem;font-weight:500;color:var(--muted)}
+.rate .btn.r0{border-color:var(--bad)} .rate .btn.r3{border-color:var(--ok)}
+.timer{font-family:var(--display);font-size:3rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:700;font-size:1.1rem;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+.confirm.show{display:flex}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+svg text{fill:var(--muted);font-family:var(--body)}
+.mobnav{display:none}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .mobnav{display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px 8px}
+  .mobnav .mt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .mobnav .mt b{font-family:var(--display)}
+  .mobnav .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .mobnav .tabs a{flex:none;text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
+  .mobnav .tabs a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  main{padding:18px 16px 56px}
+  .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .grid2,.grid3{grid-template-columns:1fr 1fr}
+  .form{grid-template-columns:1fr}
+  .form .wide{grid-column:auto}
+  .rate{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile .n{font-size:1.6rem}
+  .task .tag{display:none}
+}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><b>Estudos OAB</b><span>48º Exame de Ordem · FGV</span></div>
+    <nav id="nav"></nav>
+    <div class="sync"><span class="dot" id="syncDot"></span><span id="syncTxt">Salvo neste aparelho</span></div>
+  </aside>
+  <div>
+    <div class="mobnav">
+      <div class="mt"><b>Estudos OAB</b><span class="small muted" id="syncTxtM">Salvo neste aparelho</span></div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <main id="main"></main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ Dados fixos (edital do 48º Exame) ============ */
+const PROVA1 = "2027-01-10", PROVA2 = "2027-02-28", INICIO = "2026-12-04", FIM_BASE = "2026-12-27";
+const FGV = "https://oab.fgv.br";
+const GUIA = "https://brunockawasaki.github.io/Levantamento-de-Processos/caderno-oab/";
+// Peso = questões que costumam cair (provas recentes da FGV). O edital não fixa esses números.
+const MATS = [
+  ["eti","Ética (Estatuto, Regulamento e Código)",8],["con","Constitucional",6],["civ","Civil",6],["pc","Processo Civil",6],
+  ["pen","Penal",6],["pp","Processo Penal",6],["trb","Trabalho",5],["ptr","Processo do Trabalho",5],
+  ["adm","Administrativo",5],["tri","Tributário",5],["emp","Empresarial",4],["dh","Direitos Humanos",2],
+  ["int","Internacional",2],["amb","Ambiental",2],["cdc","Consumidor",2],["eca","Criança e Adolescente (ECA)",2],
+  ["fil","Filosofia do Direito",2],["prev","Previdenciário",2],["fin","Financeiro",2],["ele","Eleitoral",2]
+].map(([id,nome,peso])=>({id,nome,peso}));
+const MAT = Object.fromEntries(MATS.map(m=>[m.id,m]));
+const curto = id => (MAT[id]?MAT[id].nome.replace(/ \(.*\)$/,""):id);
+
+/* Cartões de revisão: frase curta + regra + artigo. Conferir sempre no Vade Mecum atualizado.
+   Só acrescentar no fim da lista: a posição é o código do cartão. */
+const CARDS = [
+ ["eti","Quais são as sanções disciplinares do Estatuto da OAB?","Censura, suspensão, exclusão e multa. Art. 35 da Lei 8.906/94."],
+ ["eti","Quanto tempo dura a suspensão do advogado?","De 30 dias a 12 meses (art. 37, §1º). Em dívida com cliente, dura até pagar tudo (art. 37, §2º)."],
+ ["eti","Quando cabe a exclusão e qual o quórum?","Após 3 suspensões ou nas infrações dos incisos XXVI a XXVIII do art. 34. Exige 2/3 dos membros do Conselho Seccional (art. 38)."],
+ ["eti","Prazo de prescrição da punição disciplinar","5 anos, contados da constatação oficial do fato (art. 43)."],
+ ["eti","Prazo para cobrar honorários na Justiça","Prescreve em 5 anos (art. 25)."],
+ ["eti","A quem pertencem os honorários de sucumbência?","Ao advogado (art. 23)."],
+ ["eti","O contrato escrito de honorários é título executivo?","Sim (art. 24)."],
+ ["eti","Advogado pode agir sem procuração em caso de urgência?","Sim, afirmando a urgência. Deve juntar a procuração em 15 dias, prorrogáveis por igual período (art. 5º, §1º)."],
+ ["eti","Depois de renunciar ao mandato, até quando o advogado responde?","Pelos 10 dias seguintes à notificação da renúncia, salvo se for substituído antes (art. 5º, §3º)."],
+ ["eti","Diferença entre incompatibilidade e impedimento","Incompatibilidade: proibição total de advogar (art. 28). Impedimento: proibição parcial (art. 30)."],
+ ["eti","Servidor público pode advogar?","Pode, mas fica impedido de advogar contra a Fazenda Pública que o remunera ou à qual se vincula a entidade empregadora (art. 30, I)."],
+ ["eti","Em que caso o advogado pode ser preso por fato ligado à profissão?","Só em flagrante de crime inafiançável, com a presença de representante da OAB (art. 7º, IV e §3º)."],
+ ["eti","Advogado preso antes do trânsito em julgado tem direito a quê?","Sala de Estado Maior; na falta, prisão domiciliar (art. 7º, V)."],
+ ["eti","Estagiário pode praticar atos sozinho?","Em regra, só em conjunto com advogado e sob a responsabilidade dele (art. 3º, §2º). Alguns atos isolados estão no Regulamento Geral (art. 29)."],
+ ["eti","Duração do estágio profissional de advocacia","2 anos, nos últimos anos do curso (art. 9º, §1º)."],
+ ["eti","Quais são os órgãos da OAB?","Conselho Federal, Conselhos Seccionais, Subseções e Caixas de Assistência dos Advogados (art. 45)."],
+ ["eti","Duração do mandato nos órgãos da OAB","3 anos (art. 65)."],
+ ["eti","Quem tem o poder de punir disciplinarmente?","O Conselho Seccional do local onde ocorreu a infração, salvo falta cometida perante o Conselho Federal (art. 70)."],
+ ["eti","Quando cabe a suspensão preventiva?","Em caso de repercussão prejudicial à dignidade da advocacia, pelo Tribunal de Ética, depois de ouvir o advogado em sessão especial. O processo deve terminar em 90 dias (art. 70, §3º)."],
+ ["eti","O processo disciplinar é público?","Não. Tramita em sigilo até o fim; só as partes, seus defensores e a autoridade judiciária têm acesso (art. 72, §2º)."],
+ ["eti","Prazo para recursos e manifestações dentro da OAB","15 dias (art. 69)."],
+ ["eti","Existe sociedade unipessoal de advocacia?","Sim (art. 15, incluído pela Lei 13.247/2016)."],
+ ["eti","Violar prerrogativas do advogado é crime?","Sim, para os incisos II, III, IV e V do art. 7º: detenção de 3 meses a 1 ano e multa (art. 7º-B)."],
+ ["eti","Limite dos honorários quota litis","Pagos em dinheiro; somados aos de sucumbência, não podem passar das vantagens do cliente (Código de Ética, art. 50)."],
+ ["eti","Regras da publicidade na advocacia","Caráter informativo, com discrição e sobriedade, sem captar clientela nem mercantilizar (Código de Ética, arts. 39 a 47; Provimento 205/2021)."],
+ ["eti","Quando o advogado pode quebrar o sigilo profissional?","Em grave ameaça ao direito à vida ou à honra, ou quando atacado pelo próprio cliente e precisar se defender, sempre nos limites da necessidade (Código de Ética, art. 37)."],
+ ["eti","O que é advocacia pro bono?","Gratuita, eventual e voluntária, para instituições sociais sem fins econômicos ou pessoas sem recursos. Não pode ter fim político ou eleitoral nem captar clientes (Código de Ética, art. 30)."],
+ ["eti","Requisitos para se inscrever como advogado","Capacidade civil, diploma, título de eleitor e quitação militar (brasileiro), aprovação no Exame de Ordem, não ter atividade incompatível, idoneidade moral e compromisso (art. 8º)."],
+ ["dh","Status dos tratados de direitos humanos","Aprovados em 2 turnos por 3/5 em cada Casa: equivalem a emenda constitucional (CF, art. 5º, §3º). Os demais: status supralegal (STF, RE 466.343)."],
+ ["dh","Prisão civil do depositário infiel","É ilícita, em qualquer modalidade de depósito (Súmula Vinculante 25)."],
+ ["con","Prazo para impetrar mandado de segurança","120 dias da ciência do ato (Lei 12.016/2009, art. 23)."],
+ ["con","Quem pode impetrar mandado de segurança coletivo?","Partido com representação no Congresso; sindicato, entidade de classe ou associação em funcionamento há pelo menos 1 ano (CF, art. 5º, LXX)."],
+ ["con","Quem pode propor ação popular?","Qualquer cidadão. É isento de custas e sucumbência, salvo má-fé (CF, art. 5º, LXXIII)."],
+ ["con","Para que serve o habeas data?","Conhecer ou retificar informações da própria pessoa em bancos de dados públicos ou de caráter público (CF, art. 5º, LXXII)."],
+ ["con","Quando cabe mandado de injunção?","Quando falta norma regulamentadora e isso impede exercer direito ou liberdade constitucional (CF, art. 5º, LXXI)."],
+ ["con","Quem pode propor ADI?","Presidente; Mesas do Senado, da Câmara, das Assembleias e da Câmara Legislativa do DF; Governador; PGR; Conselho Federal da OAB; partido com representação no Congresso; confederação sindical ou entidade de classe nacional (CF, art. 103)."],
+ ["con","Como se aprova uma emenda constitucional?","Em cada Casa, 2 turnos, com 3/5 dos votos (CF, art. 60, §2º)."],
+ ["con","Quais são as cláusulas pétreas?","Forma federativa; voto direto, secreto, universal e periódico; separação dos Poderes; direitos e garantias individuais (CF, art. 60, §4º)."],
+ ["pc","Como se contam os prazos no CPC?","Só em dias úteis (art. 219)."],
+ ["pc","Prazo dos recursos no CPC","15 dias, menos os embargos de declaração, que têm 5 dias (art. 1.003, §5º)."],
+ ["pc","Prazo da contestação","15 dias (art. 335)."],
+ ["pc","Onde estão as hipóteses do agravo de instrumento?","No rol do art. 1.015 do CPC."],
+ ["pc","Requisitos da tutela de urgência","Probabilidade do direito e perigo de dano ou risco ao resultado útil do processo (art. 300)."],
+ ["pc","Tutela da evidência precisa de urgência?","Não. Independe de perigo de dano (art. 311)."],
+ ["pc","O que acontece se o devedor não paga no cumprimento de sentença?","Tem 15 dias para pagar; se não pagar, multa de 10% e honorários de 10% (art. 523, §1º)."],
+ ["pc","Prazo da impugnação ao cumprimento de sentença","15 dias, contados do fim do prazo para pagar (art. 525)."],
+ ["pc","Embargos à execução: prazo e penhora","15 dias da juntada do mandado de citação (art. 915). Não dependem de penhora (art. 914)."],
+ ["pc","Prazo da ação rescisória","2 anos do trânsito em julgado da última decisão (art. 975)."],
+ ["pc","Efeito da revelia","Presumem-se verdadeiras as alegações de fato do autor (art. 344), com as exceções do art. 345."],
+ ["pc","Incidente de desconsideração da personalidade jurídica","Arts. 133 a 137 do CPC. Fica dispensado se pedido já na petição inicial (art. 134, §2º)."],
+ ["pc","Juizado Especial Cível: teto e recurso","Causas até 40 salários mínimos (Lei 9.099/95, art. 3º, I). Recurso inominado em 10 dias (art. 42)."],
+ ["civ","Prescrição da reparação civil","3 anos (CC, art. 206, §3º, V)."],
+ ["civ","Prazo geral de prescrição","10 anos, quando a lei não fixar outro (CC, art. 205)."],
+ ["civ","Prescrição para cobrar prestações de alimentos","2 anos (CC, art. 206, §2º)."],
+ ["civ","Requisitos da desconsideração da personalidade jurídica no Código Civil","Abuso da personalidade: desvio de finalidade ou confusão patrimonial (art. 50). No CDC basta o obstáculo ao ressarcimento (art. 28, §5º)."],
+ ["civ","Usucapião extraordinária","15 anos; 10 se houver moradia ou obras produtivas. Não exige justo título nem boa-fé (art. 1.238)."],
+ ["civ","Usucapião ordinária","10 anos com justo título e boa-fé; 5 se comprado com registro depois cancelado e houver moradia ou investimento (art. 1.242)."],
+ ["civ","Usucapião especial urbana","Área urbana até 250 m², 5 anos, moradia, sem outro imóvel (art. 1.240; CF, art. 183)."],
+ ["civ","Usucapião especial rural","Área rural até 50 hectares, 5 anos, terra produtiva e moradia, sem outro imóvel (art. 1.239; CF, art. 191)."],
+ ["civ","Usucapião familiar","2 anos, imóvel urbano até 250 m² dividido com ex-cônjuge ou ex-companheiro que abandonou o lar (art. 1.240-A)."],
+ ["civ","Regime de bens quando não há pacto","Comunhão parcial (art. 1.640)."],
+ ["civ","Separação obrigatória para maiores de 70 anos","Prevista no art. 1.641, II. O STF (Tema 1.236) decidiu que pode ser afastada por escritura pública."],
+ ["civ","Quem são os herdeiros necessários e qual a legítima?","Descendentes, ascendentes e cônjuge (art. 1.845). A legítima é metade da herança (art. 1.846)."],
+ ["civ","Companheiro herda como cônjuge?","Sim. O STF declarou inconstitucional o art. 1.790 e manda aplicar o art. 1.829 (RE 878.694, Tema 809)."],
+ ["civ","Ordem da sucessão legítima","Descendentes (com o cônjuge, conforme o regime); ascendentes (com o cônjuge); cônjuge; colaterais até o 4º grau (arts. 1.829 e 1.839)."],
+ ["civ","Quando a responsabilidade civil é objetiva no Código Civil?","Nos casos da lei ou quando a atividade normalmente cria risco para os outros (art. 927, parágrafo único)."],
+ ["civ","Prazo para reclamar de vício redibitório","30 dias para bem móvel e 1 ano para imóvel, da entrega (art. 445)."],
+ ["civ","O fiador pode exigir que primeiro se cobre o devedor?","Sim, é o benefício de ordem (art. 827), salvo as exceções do art. 828."],
+ ["cdc","Prazos para reclamar de vício no CDC","30 dias para produto ou serviço não durável; 90 dias para durável (art. 26)."],
+ ["cdc","Prazo para ação por fato do produto ou do serviço","5 anos, a partir do conhecimento do dano e de sua autoria (art. 27)."],
+ ["cdc","Tipo de responsabilidade do fornecedor","Objetiva (arts. 12 e 14). Exceção: profissional liberal responde mediante culpa (art. 14, §4º)."],
+ ["cdc","Quando o juiz pode inverter o ônus da prova?","Quando a alegação for verossímil ou o consumidor for hipossuficiente (art. 6º, VIII)."],
+ ["pen","Arrependimento posterior","Crime sem violência ou grave ameaça; reparar o dano ou restituir a coisa até o recebimento da denúncia, por ato voluntário: pena reduzida de 1 a 2/3 (CP, art. 16)."],
+ ["pen","Desistência voluntária e arrependimento eficaz","O agente só responde pelos atos já praticados (CP, art. 15)."],
+ ["pen","Crime impossível","Ineficácia absoluta do meio ou impropriedade absoluta do objeto: não se pune a tentativa (CP, art. 17)."],
+ ["pp","Prazo para concluir o inquérito policial (regra do CPP)","10 dias com o indiciado preso; 30 dias solto (CPP, art. 10)."],
+ ["pp","Prazo decadencial da queixa-crime","6 meses do dia em que a vítima soube quem é o autor (CPP, art. 38; CP, art. 103)."],
+ ["pp","Prazo da resposta à acusação","10 dias (CPP, art. 396)."],
+ ["pp","Prazo da apelação e do recurso em sentido estrito","5 dias para interpor (CPP, arts. 593 e 586)."],
+ ["trb","Prescrição trabalhista","5 anos, até o limite de 2 anos após o fim do contrato (CF, art. 7º, XXIX)."],
+ ["trb","Aviso prévio proporcional","30 dias, mais 3 dias por ano de serviço, até 90 dias (Lei 12.506/2011)."],
+ ["trb","Terço de férias","Férias anuais remuneradas com, pelo menos, 1/3 a mais que o salário (CF, art. 7º, XVII)."],
+ ["ptr","Prazo do recurso ordinário trabalhista","8 dias (CLT, art. 895)."],
+ ["ptr","Como se contam os prazos no processo do trabalho?","Em dias úteis (CLT, art. 775)."],
+ ["tri","Anterioridade tributária","Anual: não cobrar no mesmo exercício da lei (CF, art. 150, III, b). Nonagesimal: esperar 90 dias (alínea c). Exceções no art. 150, §1º."],
+ ["tri","Prazos de decadência e prescrição tributária","Decadência para lançar: 5 anos (CTN, art. 173). Prescrição para cobrar: 5 anos da constituição definitiva (CTN, art. 174)."],
+ ["tri","Imunidade recíproca","União, Estados, DF e Municípios não cobram impostos sobre patrimônio, renda ou serviços uns dos outros (CF, art. 150, VI, a)."],
+ ["emp","Requisito de tempo para pedir recuperação judicial","Exercer atividade regularmente há mais de 2 anos (Lei 11.101/2005, art. 48)."],
+ ["emp","Falência por impontualidade","Deixar de pagar, sem razão relevante, obrigação líquida em título protestado acima de 40 salários mínimos (Lei 11.101/2005, art. 94, I)."],
+ ["adm","Improbidade administrativa exige dolo?","Sim. Depois da Lei 14.230/2021 só há improbidade com dolo (Lei 8.429/92, art. 1º, §§1º a 3º)."],
+ ["adm","Responsabilidade civil do Estado","Objetiva, com direito de regresso contra o agente em caso de dolo ou culpa (CF, art. 37, §6º)."],
+ ["adm","Modalidades de licitação na Lei 14.133/2021","Pregão, concorrência, concurso, leilão e diálogo competitivo (art. 28)."],
+ ["eca","Tempo máximo da internação no ECA","3 anos; liberação obrigatória aos 21 anos (ECA, art. 121, §§3º e 5º)."]
+];
+
+/* ============ Datas ============ */
+const pad = n => String(n).padStart(2,"0");
+function hoje(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function toD(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+function toS(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function addDays(s,n){ const d=toD(s); d.setDate(d.getDate()+n); return toS(d); }
+function diff(a,b){ return Math.round((toD(b)-toD(a))/86400000); }
+const DS = ["dom","seg","ter","qua","qui","sex","sáb"];
+function fmt(s){ const d=toD(s); return DS[d.getDay()]+", "+pad(d.getDate())+"/"+pad(d.getMonth()+1); }
+function fmtC(s){ const d=toD(s); return pad(d.getDate())+"/"+pad(d.getMonth()+1); }
+
+/* ============ Estado e gravação ============ */
+const LS = "oab48-estado";
+const VAZIO = () => ({v:1,atualizado:0,cfg:{horas:3},feitas:{},sessoes:[],erros:[],cards:{},novosDia:{d:"",n:0},simulados:[],pecas:[],dias:{},timer:null});
+let S = VAZIO();
+try{ const raw=localStorage.getItem(LS); if(raw){ S=Object.assign(VAZIO(),JSON.parse(raw)); } }catch(e){}
+
+let dbRef=null, sync="local", escrevendo=false, pendente=false, tmr=null;
+function save(){
+  S.atualizado=Date.now();
+  try{ localStorage.setItem(LS,JSON.stringify(S)); }catch(e){}
+  if(dbRef){ clearTimeout(tmr); tmr=setTimeout(enviar,1200); setSync("pend"); }
+}
+async function enviar(){
+  if(!dbRef) return;
+  if(escrevendo){ pendente=true; return; }
+  escrevendo=true;
+  try{ await dbRef.set(JSON.parse(JSON.stringify(S))); setSync("ok"); }
+  catch(e){ setSync("erro"); }
+  escrevendo=false;
+  if(pendente){ pendente=false; enviar(); }
+}
+function setSync(st){
+  sync=st;
+  const t = {local:"Salvo só neste aparelho",ok:"Salvo na sua conta: vale no celular e no computador",pend:"Salvando na sua conta...",erro:"Sem acesso à conta agora. Salvo neste aparelho",carregando:"Buscando seus dados na conta..."}[st];
+  document.getElementById("syncTxt").textContent=t;
+  document.getElementById("syncTxtM").textContent = st==="ok"?"Salvo na conta":st==="pend"?"Salvando...":st==="carregando"?"Buscando...":"Só neste aparelho";
+  document.getElementById("syncDot").className="dot "+(st==="ok"?"ok":st==="erro"?"warn":"");
+}
+async function puxar(){
+  if(!dbRef) return;
+  let fim=false;
+  const limite=setTimeout(()=>{ if(!fim) setSync("erro"); },10000);
+  try{
+    const snap=await dbRef.get(); fim=true; clearTimeout(limite);
+    const r = snap.exists ? snap.data() : null;
+    if(r && (r.atualizado||0) > (S.atualizado||0)){
+      S=Object.assign(VAZIO(),JSON.parse(JSON.stringify(r)));
+      try{ localStorage.setItem(LS,JSON.stringify(S)); }catch(e){}
+      render(); setSync("ok");
+    } else if(!r || (r.atualizado||0) < (S.atualizado||0)){
+      if(S.atualizado) await enviar(); else setSync("ok");
+    } else setSync("ok");
+  }catch(e){ fim=true; clearTimeout(limite); setSync("erro"); }
+}
+async function iniciarConta(){
+  if(!window.claude || typeof window.claude.use!=="function") return;
+  try{
+    setSync("carregando");
+    const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!db||!user){ setSync("local"); return; }
+    const id=await user.id();
+    if(!id){ setSync("local"); return; }
+    dbRef=db.doc("data/users/"+id+"/estado");
+    await puxar();
+    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") puxar(); });
+  }catch(e){ setSync("local"); }
+}
+
+function marcarDia(){ S.dias[hoje()]=1; }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("show"),2200); }
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ============ Plano ============ */
+function qBloco(){ const h=S.cfg.horas; return h<=2?15:h<=3?20:25; }
+function sequencia(){
+  const quota={con:4,civ:4,pc:4,pen:4,pp:4,trb:3,ptr:3,adm:3,tri:3,emp:2,eti:3,dh:1,int:1,amb:1,cdc:1,eca:1,fil:1,prev:1,fin:1,ele:1};
+  const total=Object.values(quota).reduce((a,b)=>a+b,0);
+  const rest={...quota}, p=Object.fromEntries(Object.keys(quota).map(k=>[k,0])), seq=[];
+  for(let i=0;i<total;i++){
+    for(const k in rest) if(rest[k]>0) p[k]+=quota[k];
+    const cand=Object.keys(rest).filter(k=>rest[k]>0).sort((a,b)=>p[b]-p[a]);
+    const proib = i%2===1 ? [seq[i-1]] : [seq[i-1],seq[i-2]];
+    const k = cand.find(c=>!proib.includes(c)) || cand[0];
+    seq.push(k); p[k]-=total; rest[k]--;
+  }
+  return seq;
+}
+function bloco(m){ const q=qBloco(); return MAT[m].nome+": "+q+" questões de provas anteriores. Corrija e leia a teoria só do que errou."; }
+function plano(){
+  const dias=[]; const seq=sequencia(); let si=0;
+  for(let d=INICIO; d<=FIM_BASE; d=addDays(d,1)){
+    const t=[];
+    if(d==="2026-12-25"){
+      t.push(["rev","Revisão: cartões do dia"]); t.push(["eti","Ética: 10 questões"]);
+      dias.push({d,fase:1,tit:"Dia leve (Natal)",t}); continue;
+    }
+    const m1=seq[si++], m2=seq[si++];
+    t.push(["rev","Revisão: cartões do dia"]);
+    if(m1!=="eti" && m2!=="eti") t.push(["eti","Ética: 5 questões"]);
+    t.push([m1,bloco(m1)]); t.push([m2,bloco(m2)]);
+    t.push(["err","Cadastrar os erros de hoje no Caderno de erros"]);
+    dias.push({d,fase:1,tit:curto(m1)+" + "+curto(m2),t});
+  }
+  const fixo=[
+    ["2026-12-28","Simulado 1",[["sim","Simulado 1: prova completa do 47º Exame, 5 horas, sem consulta"],["sim","Registrar o resultado na aba Simulados"]]],
+    ["2026-12-29","Correção do Simulado 1",[["rev","Revisão: cartões do dia"],["err","Refazer cada questão errada e cadastrar no Caderno de erros"]]],
+    ["2026-12-30","Reforço",[["rev","Revisão: cartões do dia"],["ref","Reforço: as 2 matérias de maior prioridade (veja Questões > Onde focar)"],["eti","Ética: 10 questões"]]],
+    ["2026-12-31","Ética na lei seca",[["rev","Revisão: cartões do dia"],["eti","Ler o Estatuto da OAB (arts. 1º a 43) e o Código de Ética (honorários, sigilo e publicidade)"]]],
+    ["2027-01-01","Dia livre",[["rev","Revisão: cartões do dia (opcional)"]]],
+    ["2027-01-02","Simulado 2",[["sim","Simulado 2: prova completa do 46º Exame, 5 horas, sem consulta"],["sim","Registrar o resultado na aba Simulados"]]],
+    ["2027-01-03","Correção do Simulado 2",[["rev","Revisão: cartões do dia"],["err","Refazer cada questão errada e cadastrar no Caderno de erros"]]],
+    ["2027-01-04","Reforço",[["rev","Revisão: cartões do dia"],["ref","Reforço: as 2 matérias de maior prioridade"],["adm","Conferir o local de prova no site da FGV (divulgação prevista para hoje)"]]],
+    ["2027-01-05","Simulado 3",[["sim","Simulado 3: prova completa do 45º Exame, 5 horas, sem consulta"],["sim","Registrar o resultado na aba Simulados"]]],
+    ["2027-01-06","Correção do Simulado 3",[["rev","Revisão: cartões do dia"],["err","Refazer cada questão errada e cadastrar no Caderno de erros"]]],
+    ["2027-01-07","Revisão final de Ética",[["rev","Revisão: cartões do dia"],["eti","Ética: refazer todas as questões de Ética que você errou"]]],
+    ["2027-01-08","Revisão final dos erros",[["rev","Revisão: cartões do dia"],["err","Reler o Caderno de erros inteiro"]]],
+    ["2027-01-09","Véspera",[["rev","Revisão leve: só os cartões do dia"],["adm","Separar documento de identidade original com foto e caneta esferográfica azul ou preta. Dormir cedo"]]],
+    [PROVA1,"Prova objetiva",[["prv","1ª fase: 13h às 18h (horário de Brasília). Gabarito preliminar sai hoje"]]]
+  ];
+  for(const [d,tit,t] of fixo) dias.push({d,fase:2,tit,t});
+  return dias;
+}
+const SEMANAS = [
+  ["2027-01-11","2027-01-17","Organização e petição inicial",["Conferir o gabarito preliminar e contar seus acertos","Organizar o Vade Mecum dentro das regras do Anexo III (sem anotações)","Ler no guia: Como escolher a peça","Peça 1: petição inicial (procedimento comum) com pedido de tutela de urgência","4 questões discursivas de Civil de provas anteriores"]],
+  ["2027-01-18","2027-01-24","Defesa do réu",["Peça 2: contestação","Peça 3: contestação com reconvenção","4 questões discursivas","Revisar prazos do CPC nos cartões"]],
+  ["2027-01-25","2027-01-31","Recursos",["Peça 4: apelação","Peça 5: agravo de instrumento (conferir o rol do art. 1.015)","Treinar embargos de declaração (estrutura curta)","4 questões discursivas"]],
+  ["2027-02-01","2027-02-07","Execução e cumprimento de sentença",["Peça 6: impugnação ao cumprimento de sentença","Peça 7: embargos à execução","Revisar embargos de terceiro e ação monitória no guia","4 questões discursivas"]],
+  ["2027-02-08","2027-02-14","Família, sucessões e consumidor",["Peça 8: ação de alimentos ou ação de família","Peça 9: ação com base no CDC","4 questões discursivas","Ver o resultado final da 1ª fase (previsto para 10/02)"]],
+  ["2027-02-15","2027-02-21","Simulados de 5 horas",["Simulado de 2ª fase 1: peça + 4 questões de uma prova anterior de Civil","Corrigir pelo padrão de resposta da FGV","Simulado de 2ª fase 2","Corrigir pelo padrão de resposta da FGV"]],
+  ["2027-02-22","2027-02-27","Revisão e descanso",["Conferir o local de prova (divulgação prevista para 22/02)","Reler os erros das peças registradas","Separar Vade Mecum e material permitido","Descansar no dia 27"]]
+];
+function tarefaId(d,i){ return d+":"+i; }
+function semId(w,i){ return "w"+w+":"+i; }
+
+/* ============ Estatísticas ============ */
+function porMateria(){
+  const r=Object.fromEntries(MATS.map(m=>[m.id,{f:0,c:0}]));
+  for(const s of S.sessoes){ if(r[s.mat]){ r[s.mat].f+=s.feitas; r[s.mat].c+=s.certas; } }
+  return r;
+}
+function prioridade(){
+  const r=porMateria();
+  return MATS.map(m=>{ const x=r[m.id]; const acc=x.f>=10?x.c/x.f:null; const base=acc==null?0.5:acc; return {m,acc,f:x.f,score:m.peso*(1-base)}; })
+    .sort((a,b)=>b.score-a.score);
+}
+function projecao(){
+  const r=porMateria(); let tot=0, conhecidas=0;
+  for(const m of MATS){ const x=r[m.id]; if(x.f>=10){ tot+=m.peso*x.c/x.f; conhecidas++; } else tot+=m.peso*0.5; }
+  return {n:Math.round(tot),conhecidas};
+}
+function sequenciaDias(){
+  let n=0, d=hoje(); if(!S.dias[d]) d=addDays(d,-1);
+  while(S.dias[d]){ n++; d=addDays(d,-1); }
+  return n;
+}
+function chip(acc,f){
+  if(f<10) return '<span class="chip nd">poucos dados</span>';
+  const p=Math.round(acc*100);
+  if(acc>=0.65) return '<span class="chip ok">'+p+'% bom</span>';
+  if(acc>=0.5) return '<span class="chip warn">'+p+'% no limite</span>';
+  return '<span class="chip bad">'+p+'% abaixo</span>';
+}
+
+/* ============ Revisão espaçada ============ */
+function todosCards(){
+  const l=CARDS.map((c,i)=>({id:"b"+i,mat:c[0],q:c[1],a:c[2],erro:false}));
+  for(const e of S.erros) l.push({id:"e"+e.id,mat:e.mat,q:e.tema+(e.errei?" (eu tinha pensado: "+e.errei+")":""),a:e.regra+(e.artigo?" ("+e.artigo+")":""),erro:true});
+  return l;
+}
+const NOVOS_DIA = 15;
+function fila(filtro){
+  const h=hoje(); if(S.novosDia.d!==h) S.novosDia={d:h,n:0};
+  const l=todosCards().filter(c=>!filtro||c.mat===filtro);
+  const dev=l.filter(c=>S.cards[c.id] && S.cards[c.id].due<=h).sort((a,b)=>S.cards[a.id].due<S.cards[b.id].due?-1:1);
+  const novosE=l.filter(c=>!S.cards[c.id] && c.erro);
+  const vaga=Math.max(0,NOVOS_DIA-S.novosDia.n);
+  const novosB=l.filter(c=>!S.cards[c.id] && !c.erro).slice(0,vaga);
+  return dev.concat(novosE,novosB);
+}
+function intervalos(id){
+  const st=S.cards[id];
+  if(!st||!st.reps) return [1,2,3,7];
+  const i=st.int||1;
+  return [1,Math.max(2,Math.round(i*1.4)),Math.max(3,Math.round(i*2.3)),Math.max(7,Math.round(i*3.2))].map(x=>Math.min(x,45));
+}
+function avaliar(id,r){
+  const novo=!S.cards[id];
+  const st=S.cards[id]||{int:0,reps:0,erros:0};
+  const iv=intervalos(id)[r];
+  st.int=iv; st.reps=(st.reps||0)+1; if(r===0) st.erros=(st.erros||0)+1;
+  st.due=addDays(hoje(),iv); S.cards[id]=st;
+  if(novo && !id.startsWith("e")){ if(S.novosDia.d!==hoje()) S.novosDia={d:hoje(),n:0}; S.novosDia.n++; }
+  marcarDia(); save();
+}
+const rotulo = n => n===1?"amanhã":"em "+n+" dias";
+
+/* ============ Navegação ============ */
+const VIEWS=[["hoje","Hoje"],["plano","Plano"],["revisao","Revisão"],["questoes","Questões"],["erros","Caderno de erros"],["simulados","Simulados"],["segunda-fase","2ª fase (Civil)"],["metodo","Método"],["dados","Ajustes e backup"]];
+function atual(){ const h=location.hash.replace("#",""); return VIEWS.some(v=>v[0]===h)?h:"hoje"; }
+function nav(){
+  const v=atual(); const due=fila("").length;
+  const item=(id,n,cls)=>'<a href="#'+id+'" class="'+(id===v?"on":"")+'">'+n+(id==="revisao"&&due?' <span class="pill">'+due+'</span>':"")+'</a>';
+  document.getElementById("nav").innerHTML=VIEWS.map(x=>item(x[0],x[1])).join("");
+  document.getElementById("tabs").innerHTML=VIEWS.map(x=>item(x[0],x[1]==="Caderno de erros"?"Erros":x[1]==="Ajustes e backup"?"Ajustes":x[1])).join("");
+  const on=document.querySelector("#tabs a.on"); if(on) on.scrollIntoView({block:"nearest",inline:"center"});
+}
+let revEstado={filtro:"",mostrar:false};
+function render(){
+  nav();
+  const v=atual(), m=document.getElementById("main");
+  m.innerHTML = ({hoje:vHoje,plano:vPlano,revisao:vRevisao,questoes:vQuestoes,erros:vErros,simulados:vSimulados,"segunda-fase":vSegunda,metodo:vMetodo,dados:vDados})[v]();
+  if(v==="simulados") tick();
+}
+window.addEventListener("hashchange",()=>{ revEstado.mostrar=false; render(); window.scrollTo(0,0); });
+
+/* ============ Telas ============ */
+function listaTarefas(itens){
+  return '<ul class="tasks">'+itens.map(([id,tag,txt])=>{
+    const ok=!!S.feitas[id];
+    return '<li class="task'+(ok?" done":"")+'"><input type="checkbox" id="t_'+esc(id)+'" data-t="'+esc(id)+'"'+(ok?" checked":"")+'><label for="t_'+esc(id)+'">'+esc(txt)+'</label>'+(tag?'<span class="tag">'+esc(tag)+'</span>':"")+'</li>';
+  }).join("")+'</ul>';
+}
+function tagDe(k){ return {rev:"revisão",err:"erros",sim:"simulado",ref:"reforço",prv:"prova",adm:"aviso"}[k] || curto(k); }
+function semanaAtual(){ const h=hoje(); return SEMANAS.findIndex(s=>h>=s[0]&&h<=s[1]); }
+
+function vHoje(){
+  const h=hoje(), P=plano(), d1=diff(h,PROVA1), d2=diff(h,PROVA2);
+  let out='<div class="top"><h1>Hoje, '+fmt(h)+'</h1><p>Faça as tarefas de cima para baixo. Marque cada uma ao terminar.</p></div>';
+  if(h<="2026-12-04") out+='<div class="alert"><b>Hoje é o último dia para pagar a taxa de inscrição</b> (Anexo V do edital). Se ainda não pagou, pague hoje.</div>';
+  out+='<div class="grid3">'+
+    '<div class="tile acc"><span class="n">'+(d1>=0?d1:"—")+'</span><span class="l">dias para a 1ª fase ('+fmtC(PROVA1)+')</span></div>'+
+    '<div class="tile"><span class="n">'+(d2>=0?d2:"—")+'</span><span class="l">dias para a 2ª fase ('+fmtC(PROVA2)+')</span></div>'+
+    '<div class="tile"><span class="n">'+sequenciaDias()+'</span><span class="l">dias seguidos estudando</span></div></div>';
+  const dia=P.find(x=>x.d===h);
+  if(dia){
+    out+='<section class="card"><div class="dayhead"><h2>'+esc(dia.tit)+'</h2><span class="small muted">'+(dia.fase===1?"Fase de base":"Fase de simulados")+'</span></div>'+
+      listaTarefas(dia.t.map((t,i)=>[tarefaId(dia.d,i),tagDe(t[0]),t[1]]))+'</section>';
+  } else {
+    const w=semanaAtual();
+    if(w>=0){ const s=SEMANAS[w]; out+='<section class="card"><div class="dayhead"><h2>Semana '+(w+1)+' da 2ª fase: '+esc(s[2])+'</h2><span class="small muted">'+fmtC(s[0])+' a '+fmtC(s[1])+'</span></div>'+listaTarefas(s[3].map((t,i)=>[semId(w,i),"",t]))+'</section>'; }
+    else if(h<INICIO) out+='<section class="card"><p>O plano começa em '+fmt(INICIO)+'.</p></section>';
+    else out+='<section class="card"><h2>Plano concluído</h2><p class="muted">As duas provas já passaram. Boa sorte no resultado!</p></section>';
+  }
+  const atras=[]; for(const x of P){ if(x.d>=h) break; x.t.forEach((t,i)=>{ if(!S.feitas[tarefaId(x.d,i)] && t[0]!=="rev") atras.push([tarefaId(x.d,i),fmtC(x.d),t[1]]); }); }
+  if(atras.length){
+    out+='<section class="card"><div class="dayhead"><h2>Atrasadas ('+atras.length+')</h2><span class="small muted">Faça se der tempo. Se não der, desmarque a culpa: siga o dia de hoje.</span></div>'+listaTarefas(atras.slice(-6))+(atras.length>6?'<p class="small muted">Mais '+(atras.length-6)+' na aba Plano.</p>':"")+'</section>';
+  }
+  const due=fila("").length, pj=projecao(), pr=prioridade().slice(0,3);
+  out+='<div class="grid2">'+
+    '<section class="card"><h3>Revisão de hoje</h3><p><b class="n">'+due+'</b> cartões esperando.</p><div><a class="btn pri" href="#revisao">Revisar agora</a></div></section>'+
+    '<section class="card"><h3>Onde focar</h3><ol class="rules">'+pr.map(x=>'<li>'+esc(x.m.nome)+' <span class="small muted">('+x.m.peso+' questões na prova)</span></li>').join("")+'</ol><p class="small muted">Conta: questões na prova × chance de errar. Projeção hoje: cerca de '+pj.n+' acertos de 80 (meta 50; mínimo 40).</p></section></div>';
+  return out;
+}
+
+function vPlano(){
+  const h=hoje(), P=plano();
+  const dayHtml=x=>{
+    const ids=x.t.map((t,i)=>tarefaId(x.d,i)); const n=ids.filter(id=>S.feitas[id]).length; const all=n===ids.length;
+    const cls=["day", x.d===h?"today":"", x.d<h?"past":"", all?"complete":(x.d<h?"incomplete":"")].join(" ");
+    return '<div class="'+cls+'" id="d'+x.d+'"><div class="dayhead"><b>'+fmt(x.d)+' · '+esc(x.tit)+'</b><span class="small muted">'+n+' de '+ids.length+'</span></div>'+listaTarefas(x.t.map((t,i)=>[tarefaId(x.d,i),tagDe(t[0]),t[1]]))+'</div>';
+  };
+  let out='<div class="top"><h1>Plano até as provas</h1><p>Feito para '+S.cfg.horas+' horas por dia ('+qBloco()+' questões por bloco). Mude em Ajustes. O dia de hoje tem borda vermelha.</p></div>';
+  out+='<div class="row"><a class="btn sm" href="#plano" data-ir="'+h+'">Ir para hoje</a></div>';
+  out+='<div class="phase"><h2>Fase 1: base ('+fmtC(INICIO)+' a '+fmtC(FIM_BASE)+')</h2><p class="muted small">Duas matérias por dia, alternadas pelo peso na prova. Ética todo dia, porque vale 8 questões.</p>'+P.filter(x=>x.fase===1).map(dayHtml).join("")+'</div>';
+  out+='<div class="phase"><h2>Fase 2: simulados e revisão final (28/12 a 10/01)</h2>'+P.filter(x=>x.fase===2).map(dayHtml).join("")+'</div>';
+  out+='<div class="phase"><h2>Fase 3: 2ª fase de Civil (11/01 a 28/02)</h2><p class="muted small">Detalhes e registro das peças na aba 2ª fase.</p>'+SEMANAS.map((s,w)=>{
+    const ids=s[3].map((_,i)=>semId(w,i)); const n=ids.filter(id=>S.feitas[id]).length;
+    return '<div class="day'+(semanaAtual()===w?" today":"")+'"><div class="dayhead"><b>Semana '+(w+1)+' · '+esc(s[2])+'</b><span class="small muted">'+fmtC(s[0])+' a '+fmtC(s[1])+' · '+n+' de '+ids.length+'</span></div>'+listaTarefas(s[3].map((t,i)=>[semId(w,i),"",t]))+'</div>';
+  }).join("")+'<div class="day"><div class="dayhead"><b>'+fmt(PROVA2)+' · Prova prático-profissional</b></div><p>13h às 18h (horário de Brasília). Peça vale 5 pontos e as 4 questões, 1,25 cada. Aprovação com 6,00.</p></div></div>';
+  return out;
+}
+
+function vRevisao(){
+  const f=revEstado.filtro, q=fila(f), mats=[...new Set(todosCards().map(c=>c.mat))];
+  let out='<div class="top"><h1>Revisão</h1><p>Leia a pergunta, responda de cabeça e só depois veja a resposta. Seja honesto ao avaliar: o sistema marca a próxima revisão pela sua nota.</p></div>';
+  out+='<div class="row"><div class="f" style="min-width:220px"><label for="revF">Matéria</label><select id="revF"><option value="">Todas</option>'+mats.map(id=>'<option value="'+id+'"'+(id===f?" selected":"")+'>'+esc(curto(id))+'</option>').join("")+'</select></div><span class="muted small">'+q.length+' para hoje · até '+NOVOS_DIA+' cartões novos por dia</span></div>';
+  if(!q.length){ return out+'<section class="card"><h2>Nada para revisar agora</h2><p class="muted">Volte amanhã ou cadastre seus erros no Caderno de erros: cada erro vira um cartão.</p></section>'; }
+  const c=q[0], iv=intervalos(c.id);
+  out+='<section class="card flash"><div class="row"><span class="chip nd">'+esc(curto(c.mat))+'</span>'+(c.erro?'<span class="chip warn">seu erro</span>':"")+(S.cards[c.id]?"":'<span class="chip ok">novo</span>')+'</div>'+
+    '<p class="q">'+esc(c.q)+'</p>'+
+    (revEstado.mostrar? '<div class="a">'+esc(c.a)+'</div><div class="rate">'+
+      ["Errei","Difícil","Bom","Fácil"].map((n,i)=>'<button class="btn r'+i+'" data-rate="'+i+'" data-card="'+esc(c.id)+'">'+n+'<span>'+rotulo(iv[i])+'</span></button>').join("")+'</div>'
+     : '<div><button class="btn pri" id="mostrar">Mostrar resposta</button></div>')+
+    '</section>';
+  out+='<p class="small muted">Os cartões prontos foram escritos a partir da lei e podem ter ficado desatualizados. Confira sempre no Vade Mecum. Se achar algo errado, anote a regra certa no Caderno de erros.</p>';
+  return out;
+}
+
+function vQuestoes(){
+  const r=porMateria(); const tf=S.sessoes.reduce((a,s)=>a+s.feitas,0), tc=S.sessoes.reduce((a,s)=>a+s.certas,0); const pj=projecao();
+  let out='<div class="top"><h1>Questões</h1><p>Resolva questões das provas anteriores da FGV (site <a href="'+FGV+'" target="_blank" rel="noopener">oab.fgv.br</a>) e registre aqui quantas fez e quantas acertou.</p></div>';
+  out+='<section class="card"><h2>Registrar um bloco</h2><form id="fQ" class="form">'+
+    '<div class="f wide"><label for="qMat">Matéria</label><select id="qMat">'+MATS.map(m=>'<option value="'+m.id+'">'+esc(m.nome)+'</option>').join("")+'</select></div>'+
+    '<div class="f"><label for="qF">Feitas</label><input id="qF" type="number" min="1" max="200" required></div>'+
+    '<div class="f"><label for="qC">Certas</label><input id="qC" type="number" min="0" max="200" required></div>'+
+    '<div class="f wide"><label for="qO">De onde (opcional)</label><input id="qO" type="text" placeholder="Ex.: 45º Exame"></div>'+
+    '<div class="f"><button class="btn pri" type="submit">Registrar</button></div></form></section>';
+  out+='<div class="grid3"><div class="tile"><span class="n">'+tf+'</span><span class="l">questões feitas</span></div><div class="tile"><span class="n">'+(tf?Math.round(tc/tf*100)+"%":"—")+'</span><span class="l">de acerto no geral</span></div><div class="tile acc"><span class="n">'+pj.n+'</span><span class="l">acertos projetados de 80 (meta 50)</span></div></div>';
+  out+='<section class="card"><h2>Desempenho por matéria</h2><p class="small muted">Ordenado pela prioridade: questões na prova × chance de errar. Com menos de 10 questões a matéria conta como 50%.</p><div class="tablewrap"><table><thead><tr><th>Matéria</th><th class="num">Na prova</th><th class="num">Feitas</th><th>Acerto</th><th></th></tr></thead><tbody>'+
+    prioridade().map(x=>{ const v=r[x.m.id]; const p=v.f?v.c/v.f:0; return '<tr><td>'+esc(x.m.nome)+'</td><td class="num">'+x.m.peso+'</td><td class="num">'+v.f+'</td><td><div class="bar"><i style="width:'+Math.round(p*100)+'%"></i></div></td><td>'+chip(p,v.f)+'</td></tr>'; }).join("")+
+    '</tbody></table></div><p class="small muted">Questões por matéria: média das provas recentes da FGV. O edital não fixa esses números; ele só garante que pelo menos 15% das questões são de Ética, Direitos Humanos e Filosofia.</p></section>';
+  if(S.sessoes.length){
+    out+='<section class="card"><h2>Últimos registros</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Matéria</th><th class="num">Certas/feitas</th><th>Origem</th><th></th></tr></thead><tbody>'+
+      S.sessoes.slice().reverse().slice(0,15).map(s=>'<tr><td>'+fmtC(s.d)+'</td><td>'+esc(curto(s.mat))+'</td><td class="num">'+s.certas+'/'+s.feitas+'</td><td>'+esc(s.origem||"")+'</td><td><button class="btn sm" data-delS="'+s.id+'">Apagar</button></td></tr>').join("")+
+      '</tbody></table></div></section>';
+  }
+  return out;
+}
+
+function vErros(){
+  let out='<div class="top"><h1>Caderno de erros</h1><p>Cada erro vira um cartão na Revisão. Escreva a regra certa com suas palavras e o artigo da lei.</p></div>';
+  out+='<section class="card"><h2>Novo erro</h2><form id="fE" class="form">'+
+    '<div class="f wide"><label for="eMat">Matéria</label><select id="eMat">'+MATS.map(m=>'<option value="'+m.id+'">'+esc(m.nome)+'</option>').join("")+'</select></div>'+
+    '<div class="f wide"><label for="eArt">Artigo ou fonte</label><input id="eArt" type="text" placeholder="Ex.: art. 34, XX, Lei 8.906/94"></div>'+
+    '<div class="f full"><label for="eTema">Pergunta ou tema (frente do cartão)</label><input id="eTema" type="text" required placeholder="Ex.: Prazo para o advogado apresentar procuração em caso de urgência"></div>'+
+    '<div class="f full"><label for="eErrei">O que eu pensei e estava errado (opcional)</label><input id="eErrei" type="text"></div>'+
+    '<div class="f full"><label for="eRegra">Regra certa (verso do cartão)</label><textarea id="eRegra" required></textarea></div>'+
+    '<div class="f"><button class="btn pri" type="submit">Salvar erro</button></div></form></section>';
+  if(!S.erros.length) return out+'<section class="card"><p class="muted">Nenhum erro cadastrado ainda. Depois de cada bloco de questões, cadastre aqui o que errou.</p></section>';
+  const cont={}; S.erros.forEach(e=>cont[e.mat]=(cont[e.mat]||0)+1);
+  out+='<section class="card"><h2>'+S.erros.length+' erros cadastrados</h2><p class="small muted">'+Object.entries(cont).sort((a,b)=>b[1]-a[1]).map(([k,n])=>esc(curto(k))+": "+n).join(" · ")+'</p><div class="tablewrap"><table><thead><tr><th>Data</th><th>Matéria</th><th>Tema</th><th>Regra certa</th><th></th></tr></thead><tbody>'+
+    S.erros.slice().reverse().map(e=>'<tr><td>'+fmtC(e.d)+'</td><td>'+esc(curto(e.mat))+'</td><td>'+esc(e.tema)+'</td><td>'+esc(e.regra)+(e.artigo?' <span class="muted">('+esc(e.artigo)+')</span>':"")+'</td><td><button class="btn sm" data-delE="'+e.id+'">Apagar</button></td></tr>').join("")+
+    '</tbody></table></div></section>';
+  return out;
+}
+
+const DUR=5*3600*1000;
+function tempoUsado(){ const t=S.timer; if(!t) return 0; return (t.acumulado||0)+(t.rodando?Date.now()-t.inicio:0); }
+function hms(ms){ ms=Math.max(0,ms); const s=Math.floor(ms/1000); return pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60); }
+let tickH=null;
+function tick(){ clearTimeout(tickH); const el=document.getElementById("relogio"); if(!el) return; el.textContent=hms(DUR-tempoUsado()); if(S.timer&&S.timer.rodando) tickH=setTimeout(tick,1000); }
+function vSimulados(){
+  const rod=S.timer&&S.timer.rodando;
+  let out='<div class="top"><h1>Simulados</h1><p>Prova inteira, 80 questões, 5 horas, sem consulta, no mesmo horário da prova (13h às 18h). Imprima ou use a tela, mas marque as respostas numa folha à parte.</p></div>';
+  out+='<section class="card"><h2>Relógio da prova</h2><div class="timer" id="relogio">'+hms(DUR-tempoUsado())+'</div><div class="row">'+
+    (rod?'<button class="btn" id="tPausa">Pausar</button>':'<button class="btn pri" id="tIni">'+(tempoUsado()>0?"Continuar":"Começar 5 horas")+'</button>')+
+    '<button class="btn" id="tZero">Zerar</button></div><p class="small muted">O relógio continua contando se você fechar a página.</p></section>';
+  out+='<section class="card"><h2>Provas para usar</h2><ol class="rules"><li>Simulado 1 (28/12): 47º Exame</li><li>Simulado 2 (02/01): 46º Exame</li><li>Simulado 3 (05/01): 45º Exame</li></ol><p class="small">Provas e gabaritos oficiais: <a href="'+FGV+'" target="_blank" rel="noopener">oab.fgv.br</a>. Não use para treino de matéria as provas que vai usar no simulado.</p></section>';
+  out+='<section class="card"><h2>Registrar resultado</h2><form id="fS" class="form">'+
+    '<div class="f wide"><label for="sP">Prova</label><input id="sP" type="text" required placeholder="Ex.: 47º Exame"></div>'+
+    '<div class="f"><label for="sA">Acertos (de 80)</label><input id="sA" type="number" min="0" max="80" required></div>'+
+    '<div class="f"><label for="sE">Acertos de Ética (de 8)</label><input id="sE" type="number" min="0" max="8"></div>'+
+    '<div class="f"><button class="btn pri" type="submit">Salvar</button></div></form></section>';
+  if(S.simulados.length){
+    const W=600,H=200,pl=34,pb=26,n=S.simulados.length,bw=Math.min(70,(W-pl-20)/n-14);
+    const y=v=>H-pb-(v/80)*(H-pb-10);
+    let svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Acertos por simulado">';
+    [0,40,50,80].forEach(v=>{ svg+='<line x1="'+pl+'" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" '+(v===40||v===50?'stroke-dasharray="4 4"':"")+'/><text x="'+(pl-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end">'+v+'</text>'; });
+    S.simulados.forEach((s,i)=>{ const x=pl+14+i*((W-pl-20)/n); const c=s.acertos>=50?"var(--ok)":s.acertos>=40?"var(--warn)":"var(--bad)";
+      svg+='<rect x="'+x+'" y="'+y(s.acertos)+'" width="'+bw+'" height="'+(H-pb-y(s.acertos))+'" rx="4" fill="'+c+'"/><text x="'+(x+bw/2)+'" y="'+(y(s.acertos)-5)+'" font-size="12" text-anchor="middle" style="fill:var(--ink);font-weight:700">'+s.acertos+'</text><text x="'+(x+bw/2)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle">'+esc(String(s.prova).slice(0,12))+'</text>'; });
+    svg+='</svg>';
+    out+='<section class="card"><h2>Seus simulados</h2>'+svg+'<p class="small muted">Linhas tracejadas: 40 (mínimo para passar) e 50 (meta com folga).</p><div class="tablewrap"><table><thead><tr><th>Data</th><th>Prova</th><th class="num">Acertos</th><th class="num">Ética</th><th></th></tr></thead><tbody>'+
+      S.simulados.map(s=>'<tr><td>'+fmtC(s.d)+'</td><td>'+esc(s.prova)+'</td><td class="num">'+s.acertos+'/80</td><td class="num">'+(s.etica==null?"—":s.etica+"/8")+'</td><td><button class="btn sm" data-delSim="'+s.id+'">Apagar</button></td></tr>').join("")+'</tbody></table></div></section>';
+  }
+  return out;
+}
+
+function vSegunda(){
+  const d2=diff(hoje(),PROVA2);
+  let out='<div class="top"><h1>2ª fase: Direito Civil</h1><p>'+(d2>=0?d2+" dias para a prova ("+fmt(PROVA2)+", 13h às 18h).":"A prova já passou.")+' Uma peça (5 pontos) e 4 questões discursivas (1,25 cada). Aprovação com 6,00.</p></div>';
+  out+='<section class="card"><h2>Regras do edital que mais derrubam</h2><ul class="rules">'+
+    '<li><b>Peça errada pode zerar a peça</b> (item 4.2.6). Antes de escrever, decida a peça com o guia.</li>'+
+    '<li><b>Não se identifique</b> no caderno de textos definitivos. Assine só "ADVOGADO..." (itens 3.5.2 e 3.5.8).</li>'+
+    '<li><b>Consulta só a legislação sem anotação.</b> O Anexo III proíbe, entre outros, legislação comentada ou anotada, impressos da internet, doutrina e apostilas.</li>'+
+    '<li>Comece a semana 1 em 11/01 sem esperar o resultado: o gabarito preliminar sai no dia da prova. O resultado final da 1ª fase sai em 10/02.</li></ul>'+
+    '<div><a class="btn pri" href="'+GUIA+'" target="_blank" rel="noopener">Abrir o guia das peças de Civil</a></div></section>';
+  out+='<section class="card"><h2>Plano semanal</h2>'+SEMANAS.map((s,w)=>'<div class="day'+(semanaAtual()===w?" today":"")+'"><div class="dayhead"><b>Semana '+(w+1)+' · '+esc(s[2])+'</b><span class="small muted">'+fmtC(s[0])+' a '+fmtC(s[1])+'</span></div>'+listaTarefas(s[3].map((t,i)=>[semId(w,i),"",t]))+'</div>').join("")+'</section>';
+  out+='<section class="card"><h2>Registrar uma peça treinada</h2><form id="fP" class="form">'+
+    '<div class="f wide"><label for="pT">Caso (resumo)</label><input id="pT" type="text" required placeholder="Ex.: 44º Exame, cobrança de aluguel"></div>'+
+    '<div class="f wide"><label for="pP">Peça que eu escolhi</label><input id="pP" type="text" required placeholder="Ex.: ação de despejo"></div>'+
+    '<div class="f"><label for="pC">Era a peça certa?</label><select id="pC"><option value="s">Sim</option><option value="n">Não</option></select></div>'+
+    '<div class="f"><label for="pN">Nota pelo padrão (0 a 5)</label><input id="pN" type="number" min="0" max="5" step="0.05"></div>'+
+    '<div class="f wide"><label for="pO">O que faltou</label><input id="pO" type="text"></div>'+
+    '<div class="f"><button class="btn pri" type="submit">Salvar</button></div></form></section>';
+  if(S.pecas.length){
+    out+='<section class="card"><h2>Peças treinadas ('+S.pecas.length+')</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Caso</th><th>Peça</th><th>Certa?</th><th class="num">Nota</th><th>O que faltou</th><th></th></tr></thead><tbody>'+
+      S.pecas.slice().reverse().map(p=>'<tr><td>'+fmtC(p.d)+'</td><td>'+esc(p.tema)+'</td><td>'+esc(p.peca)+'</td><td>'+(p.certa?'<span class="chip ok">sim</span>':'<span class="chip bad">não</span>')+'</td><td class="num">'+(p.nota==null?"—":String(p.nota).replace(".",","))+'</td><td>'+esc(p.obs||"")+'</td><td><button class="btn sm" data-delP="'+p.id+'">Apagar</button></td></tr>').join("")+'</tbody></table></div></section>';
+  }
+  return out;
+}
+
+function vMetodo(){
+  return '<div class="top"><h1>O método</h1><p>Seis regras. Elas valem mais do que horas de leitura.</p></div>'+
+  '<section class="card"><ol class="steps">'+
+  '<li><div><h3>Questão antes da teoria</h3><p>Comece cada bloco resolvendo questões de provas anteriores. Leia a teoria só do que errou. Lembrar a resposta sozinho fixa muito mais do que reler.</p></div></li>'+
+  '<li><div><h3>O peso manda no tempo</h3><p>A prova tem 80 questões e você precisa de 40. Ética vale 8 e é a mais previsível: estude um pouco todo dia. Matérias de 6 questões recebem mais blocos que as de 2.</p></div></li>'+
+  '<li><div><h3>Todo erro vai para o caderno</h3><p>Escreva a regra certa com suas palavras e o artigo. O caderno vira cartões de revisão: você não erra duas vezes a mesma coisa.</p></div></li>'+
+  '<li><div><h3>Revisão espaçada</h3><p>Os cartões voltam em 1, 3, 7 dias e depois em intervalos maiores. O que você erra volta no dia seguinte. São 10 a 15 minutos por dia.</p></div></li>'+
+  '<li><div><h3>Simulado com relógio</h3><p>Três provas completas de 5 horas antes do dia 10. Elas treinam o cansaço e o tempo por questão (cerca de 3 minutos e meio).</p></div></li>'+
+  '<li><div><h3>Meta com folga: 50 acertos</h3><p>O mínimo é 40. Mirando 50, um dia ruim ainda aprova. A tela de Questões mostra a projeção.</p></div></li>'+
+  '</ol></section>'+
+  '<section class="card"><h2>Como fazer um bloco de estudo</h2><ol class="rules"><li>Escolha uma prova anterior e faça as questões da matéria do bloco.</li><li>Corrija pelo gabarito oficial.</li><li>Para cada erro: ache o artigo no Vade Mecum e leia o comentário da questão.</li><li>Cadastre o erro no Caderno de erros.</li><li>Registre o bloco em Questões (feitas e certas).</li></ol></section>'+
+  '<section class="card"><h2>De onde vêm os números</h2><ul class="rules small"><li><b>Do edital do 48º Exame:</b> datas, 80 questões, mínimo de 40 acertos, mínimo de 15% de Ética, Direitos Humanos e Filosofia, 2ª fase com peça (5 pontos) e 4 questões (1,25 cada), aprovação com 6,00, materiais do Anexo III.</li><li><b>Das provas recentes da FGV, não do edital:</b> o número de questões por matéria (Ética 8; Constitucional, Civil, Processo Civil, Penal e Processo Penal 6; Trabalho, Processo do Trabalho, Administrativo e Tributário 5; Empresarial 4; as outras 9 matérias, 2 cada).</li><li><b>Escolha minha:</b> o plano dia a dia, a meta de 50 acertos, o limite de 15 cartões novos por dia e os cartões prontos.</li></ul></section>';
+}
+
+function vDados(){
+  return '<div class="top"><h1>Ajustes e backup</h1></div>'+
+  '<section class="card"><h2>Horas de estudo por dia</h2><div class="row"><div class="f" style="min-width:200px"><label for="cfgH">Horas por dia</label><select id="cfgH">'+[2,3,4].map(h=>'<option value="'+h+'"'+(S.cfg.horas===h?" selected":"")+'>'+h+' horas ('+(h<=2?15:h<=3?20:25)+' questões por bloco)</option>').join("")+'</select></div></div><p class="small muted">Muda o número de questões de cada bloco no plano.</p></section>'+
+  '<section class="card"><h2>Onde ficam seus dados</h2><p>'+esc({local:"Neste aparelho, no navegador. Para usar no celular e no computador com o mesmo progresso, abra pelo link do Claude, entrando na sua conta.",ok:"Na sua conta do Claude. Abra o mesmo link no celular ou no computador e o progresso é o mesmo.",pend:"Salvando na sua conta.",erro:"A conta não respondeu agora. Os dados estão salvos neste aparelho e serão enviados quando a conexão voltar.",carregando:"Buscando seus dados na conta."}[sync])+'</p><p class="small muted">Ninguém mais vê seus dados: ficam numa área só sua.</p></section>'+
+  '<section class="card"><h2>Copiar backup</h2><p class="small muted">Copie o texto e guarde num arquivo ou e-mail. Serve para restaurar depois.</p><textarea id="bkOut" readonly>'+esc(JSON.stringify(S))+'</textarea><div><button class="btn" id="bkCopy">Copiar</button></div></section>'+
+  '<section class="card"><h2>Restaurar backup</h2><textarea id="bkIn" placeholder="Cole aqui o texto do backup"></textarea><div class="row"><button class="btn" id="bkImp">Restaurar</button><span class="confirm" id="bkImpC"><span class="small">Isso troca todo o seu progresso atual.</span><button class="btn danger sm" id="bkImpOk">Sim, restaurar</button></span></div></section>'+
+  '<section class="card"><h2>Apagar tudo</h2><div class="row"><button class="btn danger" id="rst">Apagar meu progresso</button><span class="confirm" id="rstC"><span class="small">Não dá para desfazer.</span><button class="btn danger sm" id="rstOk">Sim, apagar</button></span></div></section>';
+}
+
+/* ============ Eventos ============ */
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset && t.dataset.t){ if(t.checked){ S.feitas[t.dataset.t]=1; marcarDia(); } else delete S.feitas[t.dataset.t]; save(); render(); return; }
+  if(t.id==="revF"){ revEstado={filtro:t.value,mostrar:false}; render(); }
+  if(t.id==="cfgH"){ S.cfg.horas=Number(t.value); save(); toast("Plano ajustado para "+t.value+" horas por dia"); }
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a"); if(!b) return;
+  if(b.dataset.ir){ e.preventDefault(); const el=document.getElementById("d"+b.dataset.ir); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  if(b.id==="mostrar"){ revEstado.mostrar=true; render(); return; }
+  if(b.dataset.rate!=null && b.dataset.card){ avaliar(b.dataset.card,Number(b.dataset.rate)); revEstado.mostrar=false; render(); return; }
+  if(b.dataset.dels){ S.sessoes=S.sessoes.filter(s=>s.id!==b.dataset.dels); save(); render(); return; }
+  if(b.dataset.dele){ S.erros=S.erros.filter(x=>x.id!==b.dataset.dele); delete S.cards["e"+b.dataset.dele]; save(); render(); return; }
+  if(b.dataset.delsim){ S.simulados=S.simulados.filter(x=>x.id!==b.dataset.delsim); save(); render(); return; }
+  if(b.dataset.delp){ S.pecas=S.pecas.filter(x=>x.id!==b.dataset.delp); save(); render(); return; }
+  if(b.id==="tIni"){ S.timer=S.timer||{acumulado:0}; S.timer.inicio=Date.now(); S.timer.rodando=true; marcarDia(); save(); render(); return; }
+  if(b.id==="tPausa"){ S.timer.acumulado=tempoUsado(); S.timer.rodando=false; save(); render(); return; }
+  if(b.id==="tZero"){ S.timer=null; save(); render(); return; }
+  if(b.id==="bkCopy"){ const ta=document.getElementById("bkOut"); ta.select(); navigator.clipboard.writeText(ta.value).then(()=>toast("Backup copiado"),()=>toast("Não deu para copiar. Selecione o texto e copie à mão.")); return; }
+  if(b.id==="bkImp"){ document.getElementById("bkImpC").classList.add("show"); return; }
+  if(b.id==="bkImpOk"){ try{ const o=JSON.parse(document.getElementById("bkIn").value); if(!o||typeof o!=="object"||!o.cfg) throw 0; S=Object.assign(VAZIO(),o); save(); toast("Backup restaurado"); render(); }catch(x){ toast("O texto colado não é um backup válido"); } return; }
+  if(b.id==="rst"){ document.getElementById("rstC").classList.add("show"); return; }
+  if(b.id==="rstOk"){ S=VAZIO(); save(); toast("Progresso apagado"); render(); return; }
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault(); const f=e.target, v=id=>document.getElementById(id).value.trim();
+  if(f.id==="fQ"){ const fe=Number(v("qF")), ce=Number(v("qC")); if(!(fe>0)||ce<0||ce>fe){ toast("Confira os números: certas não pode passar de feitas"); return; }
+    S.sessoes.push({id:uid(),d:hoje(),mat:v("qMat"),feitas:fe,certas:ce,origem:v("qO")}); marcarDia(); save(); toast("Registrado: "+ce+" de "+fe); render(); }
+  if(f.id==="fE"){ if(!v("eTema")||!v("eRegra")){ toast("Preencha o tema e a regra certa"); return; }
+    S.erros.push({id:uid(),d:hoje(),mat:v("eMat"),tema:v("eTema"),errei:v("eErrei"),regra:v("eRegra"),artigo:v("eArt")}); marcarDia(); save(); toast("Erro salvo e virou cartão de revisão"); render(); }
+  if(f.id==="fS"){ const a=Number(v("sA")); if(!(a>=0&&a<=80)){ toast("Acertos vão de 0 a 80"); return; } const et=v("sE");
+    S.simulados.push({id:uid(),d:hoje(),prova:v("sP"),acertos:a,etica:et===""?null:Number(et)}); marcarDia(); save(); toast(a>=40?"Passaria com "+a+" acertos":"Faltaram "+(40-a)+" acertos para 40"); render(); }
+  if(f.id==="fP"){ const n=v("pN");
+    S.pecas.push({id:uid(),d:hoje(),tema:v("pT"),peca:v("pP"),certa:v("pC")==="s",nota:n===""?null:Number(n.replace(",",".")),obs:v("pO")}); marcarDia(); save(); toast("Peça registrada"); render(); }
+});
+
+render();
+iniciarConta();
+</script>
+</body>
+</html>
