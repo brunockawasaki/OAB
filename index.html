@@ -160,10 +160,21 @@ svg text{fill:var(--muted);font-family:var(--body)}
 @media (max-width:820px){ .mats{grid-template-columns:1fr} .texto{padding:0 14px 14px 14px} }
 @media print{ .side,.mobnav,.noprint{display:none!important} .app{display:block} .tema{border:0} .texto{padding:0} }
 .mobnav{display:none}
+.veu{display:none}
+.fechar{display:none}
+.btnmenu{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
+.btnmenu span{font-size:1.15rem;line-height:1}
+.sidetop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 @media (max-width:820px){
   .app{grid-template-columns:1fr}
-  .side{display:none}
-  .mobnav{display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px 8px}
+  .side{position:fixed;top:0;bottom:0;left:0;height:auto;width:min(280px,84vw);z-index:30;transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 0 24px rgba(0,0,0,.25);overflow-y:auto;padding-top:16px}
+  body.menu .side{transform:none}
+  body.menu{overflow:hidden}
+  .veu{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25;display:none}
+  body.menu .veu{display:block}
+  .fechar{display:inline-flex}
+  .mobnav{display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px}
+  .mobnav .tabs{display:none!important}
   .mobnav .mt{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .mobnav .mt b{font-family:var(--display)}
   .mobnav .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -187,18 +198,19 @@ svg text{fill:var(--muted);font-family:var(--body)}
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><b>Estudos OAB</b><span>48º Exame de Ordem · FGV</span></div>
+    <div class="sidetop"><div class="brand"><b>Estudos OAB</b><span>48º Exame de Ordem · FGV</span></div><button class="btn sm fechar" id="fecharMenu" aria-label="Fechar menu">Fechar</button></div>
     <nav id="nav"></nav>
     <div class="sync"><span class="dot" id="syncDot"></span><span id="syncTxt">Salvo neste aparelho</span></div>
   </aside>
   <div>
     <div class="mobnav">
-      <div class="mt"><b>Estudos OAB</b><span class="small muted" id="syncTxtM">Salvo neste aparelho</span></div>
+      <div class="mt"><button class="btnmenu" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false"><span aria-hidden="true">☰</span>Menu</button><b id="tituloM">Estudos OAB</b><span class="small muted" id="syncTxtM">Salvo neste aparelho</span></div>
       <div class="tabs" id="tabs"></div>
     </div>
     <main id="main"></main>
   </div>
 </div>
+<div class="veu" id="veu"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2424,7 +2436,7 @@ function nav(){
   const item=(id,n,cls)=>'<a href="#'+id+'" class="'+(id===v?"on":"")+'">'+n+(id==="revisao"&&due?' <span class="pill">'+due+'</span>':"")+'</a>';
   document.getElementById("nav").innerHTML=VIEWS.map(x=>item(x[0],x[1])).join("");
   document.getElementById("tabs").innerHTML=VIEWS.map(x=>item(x[0],x[1]==="Caderno de erros"?"Erros":x[1]==="Ajustes e backup"?"Ajustes":x[1])).join("");
-  const on=document.querySelector("#tabs a.on"); if(on) on.scrollIntoView({block:"nearest",inline:"center"});
+  const vv=VIEWS.find(x=>x[0]===v); document.getElementById("tituloM").textContent=vv?vv[1]:"Estudos OAB";
 }
 let revEstado={filtro:"",mostrar:false};
 function render(){
@@ -2693,6 +2705,12 @@ document.addEventListener("change",e=>{
   if(t.id==="revF"){ revEstado={filtro:t.value,mostrar:false}; render(); }
   if(t.id==="cfgH"){ S.cfg.horas=Number(t.value); save(); toast("Plano ajustado para "+t.value+" horas por dia"); }
 });
+function menu(abrir){ document.body.classList.toggle("menu",abrir); document.getElementById("abrirMenu").setAttribute("aria-expanded",abrir?"true":"false"); }
+document.getElementById("abrirMenu").addEventListener("click",()=>menu(true));
+document.getElementById("fecharMenu").addEventListener("click",()=>menu(false));
+document.getElementById("veu").addEventListener("click",()=>menu(false));
+document.getElementById("nav").addEventListener("click",e=>{ if(e.target.closest("a")) menu(false); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") menu(false); });
 document.addEventListener("input",e=>{
   if(e.target.id==="busca"){ buscaTxt=e.target.value; const r=document.getElementById("buscaRes"); if(r) r.innerHTML=buscaTxt.trim()?resultadosBusca():""; }
 });
